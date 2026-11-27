@@ -69,14 +69,6 @@ jobs:
             compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           GRD
-          cat > gradle/wrapper/gradle-wrapper.properties <<'PROP'
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.2-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          PROP
-          mkdir -p gradle/wrapper
       - name: Build Debug APK
         run: |
           chmod +x gradlew || echo "no gradlew"
