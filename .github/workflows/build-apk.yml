@@ -17,9 +17,11 @@ jobs:
         run: |
           mkdir -p www
           unzip -o "*.zip" -d www
+          # jodi zip er vitore arekta folder thake, tar vitorer file gula upore ano - asol file change hobe na
+          if [ ! -f www/index.html ]; then INNER=$(find www -name index.html | head -n 1 | xargs dirname); cp -r $INNER/* www/; fi
+          ls -R www | head -n 50
           mkdir -p app/src/main/java/com/quizmaster/bd app/src/main/assets
           cp -r www app/src/main/assets/www
-          ls app/src/main/assets/www
           cat > settings.gradle <<'EOF'
           include ':app'
           EOF
@@ -55,8 +57,6 @@ jobs:
             }
           }
           EOF
-      - name: Build APK
-        uses: android-actions/setup-android@v3
       - name: Build with Gradle
         run: |
           gradle assembleDebug --stacktrace
