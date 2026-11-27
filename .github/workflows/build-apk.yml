@@ -23,8 +23,13 @@ jobs:
           unzip -q gradle-8.7-bin.zip -d $HOME
           echo "$HOME/gradle-8.7/bin" >> $GITHUB_PATH
 
+      
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          
 
       - name: Create Android Project
         run: |
