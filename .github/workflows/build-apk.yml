@@ -34,6 +34,9 @@ jobs:
       - name: Create Android Project
         run: |
           mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
           cp index.html app/src/main/assets/
           cp app.js app/src/main/assets/
           cp questions.js app/src/main/assets/
@@ -62,7 +65,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET" />
-            <application android:label="Quiz Master BD" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <application android:label="Quiz Master BD" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.Material.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN" />
